@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Álbum en memoria de Tía Betty</title>
+  <meta name="description" content="Un recorrido por las sonrisas, viajes y momentos compartidos con Tía Betty (2021 – 2026).">
+
+  <!-- Open Graph / WhatsApp preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Álbum en memoria de Tía Betty">
+  <meta property="og:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos · 2021 – 2026">
+  <meta property="og:url" content="https://lesterbracovich-bit.github.io/album-tia-betty/">
+  <meta property="og:image" content="https://lesterbracovich-bit.github.io/album-tia-betty/photos/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Álbum en memoria de Tía Betty">
+  <meta name="twitter:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos · 2021 – 2026">
+  <meta name="twitter:image" content="https://lesterbracovich-bit.github.io/album-tia-betty/photos/hero.webp">
+  <meta name="theme-color" content="#FAF7F2" id="theme-color-meta">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FAF7F2' stroke='%23B07D4F' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23B07D4F'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('betty_theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.getElementById('theme-color-meta');
+          if (m) m.setAttribute('content', '#141210');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="hero" id="top">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y nocturno cálido" title="Cambiar tema">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </button>
+
+    <div class="hero-inner">
+      <div class="hero-portrait-frame">
+        <img id="heroImg" src="photos/hero.webp" alt="Retrato de Tía Betty" class="hero-portrait" fetchpriority="high">
+      </div>
+      <p class="hero-eyebrow">EN MEMORIA DE</p>
+      <h1 class="hero-title">Tía Betty</h1>
+      <p class="hero-dedication">Un recorrido por sus sonrisas, viajes y momentos compartidos &middot; <span id="heroYearsRange">2021 – 2026</span></p>
+      <div class="hero-stats" id="heroStats">Cargando recuerdos…</div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="btnSlideshow">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Ver presentación
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnRandom">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          Recuerdo al azar
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnShare">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Compartir álbum
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" id="toolbar" aria-label="Filtros y controles del álbum">
+    <div class="toolbar-inner">
+      <div class="year-chips" id="yearChips" role="tablist" aria-label="Filtrar por año"></div>
+
+      <div class="toolbar-controls">
+        <label class="control-wrap">
+          <span class="sr-only">Ir al mes</span>
+          <select id="monthSelect" class="control-select" aria-label="Filtrar por mes">
+            <option value="all">Todos los meses</option>
+          </select>
+        </label>
+
+        <label class="control-wrap">
+          <span class="sr-only">Ordenar fotos</span>
+          <select id="sortSelect" class="control-select" aria-label="Ordenar fotos">
+            <option value="desc">Más recientes</option>
+            <option value="asc">Cronológico 2021 → 2026</option>
+            <option value="random">Aleatorio</option>
+          </select>
+        </label>
+
+        <div class="view-toggle" role="group" aria-label="Modo de vista">
+          <button type="button" class="view-btn active" id="viewGrid" title="Vista cuadrícula" aria-label="Vista cuadrícula" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </button>
+          <button type="button" class="view-btn" id="viewMasonry" title="Vista mosaico sin recorte" aria-label="Vista mosaico sin recorte" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="fav-filter-btn" id="favFilterBtn" aria-pressed="false" title="Mostrar solo favoritas">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Favoritas</span>
+          <span class="fav-count" id="favCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="gallery-shell" id="mainContent">
+    <div class="active-summary" id="activeSummary" aria-live="polite"></div>
+    <div id="galleryContainer" class="gallery-container"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon" aria-hidden="true">♡</div>
+      <h2>Aún no hay fotos aquí</h2>
+      <p id="emptyStateText">Prueba seleccionando otro año o quitando el filtro de favoritas.</p>
+      <button type="button" class="btn btn-secondary" id="btnResetFilters">Ver todas las fotos</button>
+    </div>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+    <div class="loading-more" id="loadingMore" hidden>Cargando más recuerdos…</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-quote">“Quien vive en el corazón de quienes lo aman nunca se va del todo.”</p>
+    <p class="footer-meta">En memoria de Tía Betty &middot; Álbum familiar interactivo</p>
+  </footer>
+
+  <button type="button" class="scroll-top" id="scrollTopBtn" aria-label="Volver arriba" title="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Full-screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías" hidden>
+    <div class="lb-progress" id="lbProgress"><div class="lb-progress-bar" id="lbProgressBar"></div></div>
+
+    <div class="lb-top">
+      <div class="lb-meta">
+        <span class="lb-counter" id="lbCounter">1 / 1200</span>
+        <span class="lb-date" id="lbDate"></span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lbSlideshowBtn" title="Presentación automática (Espacio)" aria-label="Iniciar o pausar presentación automática">
+          <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button type="button" class="lb-btn" id="lbZoomBtn" title="Acercar o alejar" aria-label="Acercar o alejar">
+          <svg class="icon-zoom-in" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+          <svg class="icon-zoom-out" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </button>
+        <button type="button" class="lb-btn" id="lbFavBtn" title="Marcar favorita (F)" aria-label="Marcar como favorita" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+        <a class="lb-btn" id="lbDownloadBtn" download title="Descargar foto" aria-label="Descargar foto">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+        <button type="button" class="lb-btn" id="lbCopyLinkBtn" title="Copiar enlace a esta foto" aria-label="Copiar enlace a esta foto">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </button>
+        <button type="button" class="lb-btn lb-close" id="lbCloseBtn" title="Cerrar (Esc)" aria-label="Cerrar visor">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="lb-img-wrap" id="lbImgWrap">
+        <img id="lbImgThumb" class="lb-img lb-img-thumb" alt="" aria-hidden="true">
+        <img id="lbImgFull" class="lb-img lb-img-full" alt="Fotografía de Tía Betty">
+      </div>
+
+      <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="Foto siguiente">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lb-hint" aria-hidden="true">← → navegar &middot; Espacio presentación &middot; F favorita &middot; Esc cerrar</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
