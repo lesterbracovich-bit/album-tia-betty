@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Álbum en memoria de Tía Betty</title>
-  <meta name="description" content="Un recorrido por las sonrisas, viajes y momentos compartidos con Tía Betty (2021 – 2026).">
+  <meta name="description" content="Un recorrido por las sonrisas, viajes y momentos compartidos con Tía Betty.">
 
   <!-- Open Graph / WhatsApp preview -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Álbum en memoria de Tía Betty">
-  <meta property="og:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos · 2021 – 2026">
+  <meta property="og:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos.">
   <meta property="og:url" content="https://lesterbracovich-bit.github.io/album-tia-betty/">
   <meta property="og:image" content="https://lesterbracovich-bit.github.io/album-tia-betty/photos/hero.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Álbum en memoria de Tía Betty">
-  <meta name="twitter:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos · 2021 – 2026">
+  <meta name="twitter:description" content="Un recorrido por sus sonrisas, viajes y momentos compartidos.">
   <meta name="twitter:image" content="https://lesterbracovich-bit.github.io/album-tia-betty/photos/hero.webp">
   <meta name="theme-color" content="#FAF7F2" id="theme-color-meta">
 
@@ -58,7 +58,7 @@
       </div>
       <p class="hero-eyebrow">EN MEMORIA DE</p>
       <h1 class="hero-title">Tía Betty</h1>
-      <p class="hero-dedication">Un recorrido por sus sonrisas, viajes y momentos compartidos &middot; <span id="heroYearsRange">2021 – 2026</span></p>
+      <p class="hero-dedication">Un recorrido por sus sonrisas, viajes y momentos compartidos</p>
       <div class="hero-stats" id="heroStats">Cargando recuerdos…</div>
 
       <div class="hero-actions">
@@ -85,26 +85,19 @@
     </div>
   </header>
 
-  <nav class="toolbar" id="toolbar" aria-label="Filtros y controles del álbum">
+  <nav class="toolbar" id="toolbar" aria-label="Controles del álbum">
     <div class="toolbar-inner">
-      <div class="year-chips" id="yearChips" role="tablist" aria-label="Filtrar por año"></div>
+      <div class="toolbar-summary" id="activeSummary" aria-live="polite">Cargando…</div>
 
       <div class="toolbar-controls">
-        <label class="control-wrap">
-          <span class="sr-only">Ir al mes</span>
-          <select id="monthSelect" class="control-select" aria-label="Filtrar por mes">
-            <option value="all">Todos los meses</option>
-          </select>
-        </label>
-
-        <label class="control-wrap">
-          <span class="sr-only">Ordenar fotos</span>
-          <select id="sortSelect" class="control-select" aria-label="Ordenar fotos">
-            <option value="desc">Más recientes</option>
-            <option value="asc">Cronológico 2021 → 2026</option>
-            <option value="random">Aleatorio</option>
-          </select>
-        </label>
+        <button type="button" class="control-btn" id="shuffleBtn" title="Mezclar el orden de las fotos">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          <span>Mezclar</span>
+        </button>
 
         <div class="view-toggle" role="group" aria-label="Modo de vista">
           <button type="button" class="view-btn active" id="viewGrid" title="Vista cuadrícula" aria-label="Vista cuadrícula" aria-pressed="true">
@@ -133,12 +126,11 @@
   </nav>
 
   <main class="gallery-shell" id="mainContent">
-    <div class="active-summary" id="activeSummary" aria-live="polite"></div>
     <div id="galleryContainer" class="gallery-container"></div>
     <div class="empty-state" id="emptyState" hidden>
       <div class="empty-icon" aria-hidden="true">♡</div>
-      <h2>Aún no hay fotos aquí</h2>
-      <p id="emptyStateText">Prueba seleccionando otro año o quitando el filtro de favoritas.</p>
+      <h2>Aún no hay favoritas</h2>
+      <p id="emptyStateText">Toca el corazón en cualquier fotografía para guardarla como favorita en este dispositivo.</p>
       <button type="button" class="btn btn-secondary" id="btnResetFilters">Ver todas las fotos</button>
     </div>
     <div class="sentinel" id="sentinel" aria-hidden="true"></div>
@@ -163,8 +155,7 @@
 
     <div class="lb-top">
       <div class="lb-meta">
-        <span class="lb-counter" id="lbCounter">1 / 1200</span>
-        <span class="lb-date" id="lbDate"></span>
+        <span class="lb-counter" id="lbCounter">1 / 1.200</span>
       </div>
       <div class="lb-actions">
         <button type="button" class="lb-btn" id="lbSlideshowBtn" title="Presentación automática (Espacio)" aria-label="Iniciar o pausar presentación automática">
