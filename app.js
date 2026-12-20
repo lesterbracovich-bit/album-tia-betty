@@ -111,7 +111,7 @@
     updateFavBadge();
 
     try {
-      const res = await fetch('data/photos.json', { cache: 'no-cache' });
+      const res = await fetch('data/photos.json?v=2', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
